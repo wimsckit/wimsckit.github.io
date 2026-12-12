@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_8a535c2244ecc74a2e4db144e77233d7 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_8a535c2244ecc74a2e4db144e77233d7" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_8a535c2244ecc74a2e4db144e77233d7 = L.map(
+                "map_8a535c2244ecc74a2e4db144e77233d7",
+                {
+                    center: [24.051817562711864, 120.55974388203391],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_06d2d3edf7b93d7e262ccda9bbe30262 = L.tileLayer(
+                "https://mt1.google.com/vt/lyrs=m\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Google",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_06d2d3edf7b93d7e262ccda9bbe30262.addTo(map_8a535c2244ecc74a2e4db144e77233d7);
+        
+    
+            var heat_map_b2076c8674bb93c4495d26dd40513d72 = L.heatLayer(
+                [[23.9028745, 120.3659461], [24.8266782, 121.7737857], [23.9207717, 120.3960978], [23.8708682, 120.5351985], [23.9109717, 120.4232054], [23.8689478, 120.5339452], [23.9124284, 120.4292166], [23.8919204, 120.4027106], [24.2899019, 120.5690531], [23.8527567, 120.3052298], [23.9567544, 120.4748236], [23.8981869, 120.3737914], [23.896278, 120.331534], [24.0632664, 120.5147165], [23.9414516, 120.6672935], [24.0462616, 120.4991858], [24.0910662, 120.5401263], [24.1589332, 120.4804491], [23.8504244, 120.3221656], [23.9844351, 120.5161893], [23.9581959, 120.3878819], [24.143972, 120.6393354], [24.0944414, 120.4754073], [23.9986941, 120.4663863], [23.8687305, 120.562764], [23.9844005, 120.4350166], [24.1277591, 120.4703422], [24.078117, 120.538562], [24.0057931, 120.4506422], [25.026052, 121.4920156], [23.9015869, 120.3682705], [24.3434761, 120.6243263], [24.0680753, 120.4942996], [23.8964435, 120.4765014], [24.1096263, 120.490952], [24.089177, 120.500593], [23.9347283, 120.5869264], [23.9775895, 120.5262277], [23.9520574, 120.496027], [23.95468, 120.4711245], [23.9116022, 120.4038968], [24.3371254, 120.5925435], [24.1530489, 120.6492713], [24.18629, 120.5299316], [24.1504344, 120.6732188], [24.2129398, 120.7088994], [24.2087448, 120.7033893], [24.1754656, 120.5710773], [23.9807368, 120.5528807], [24.0318459, 120.5064359], [24.2278223, 120.6699412], [23.8108741, 120.8522302], [24.2437258, 120.8438594], [24.1288046, 120.658195], [24.2543781, 120.5309575], [24.2158479, 120.5666004], [23.889006, 120.4575311], [23.803394, 120.5991335], [24.0201354, 120.5603822], [24.0916017, 120.5227199], [24.4335557, 120.6456856], [24.0656146, 120.432545], [24.4819123, 120.6859148], [23.9795134, 120.4961876], [24.3238819, 120.632831], [23.9694709, 120.9649663], [23.8459631, 120.5522878], [24.0710708, 120.7006504], [23.894953, 120.3658795], [23.9583265, 120.4933624], [24.8403201, 120.9852022], [24.1135726, 120.5289971], [24.0422559, 120.5442368], [24.0704744, 120.5329936], [24.097713, 120.5527273], [24.0401771, 120.5002653], [23.867152, 120.70556], [23.8553472, 120.5011579], [24.1105507, 120.6962526], [24.0639862, 120.5156731], [23.9015495, 120.3621563], [23.8880008, 120.3920961], [23.9151269, 120.4038941], [23.8953134, 120.4774317], [23.8294027, 120.6049547], [24.0219448, 120.5414236], [23.8588469, 120.5866612], [24.051677, 120.4368047], [24.0057687, 120.4834254], [24.0593047, 120.4460423], [24.2235996, 120.5350486], [24.1028366, 120.5284964], [23.8622844, 120.2999911], [24.1809831, 120.6146832], [23.7973242, 120.4585613], [24.0501008, 120.4361083], [24.1929829, 120.6219875], [24.1033953, 120.5162965], [24.207916, 120.7092438], [24.0526638, 120.4350069], [24.0328459, 120.5484318], [24.0932672, 120.5572826], [24.0962182, 120.5339494], [24.0731755, 120.5330481], [24.0421243, 120.4291714], [24.1463605, 120.4892001], [24.0752558, 120.5381631], [24.0827293, 120.4434258], [23.8517072, 120.5082114], [24.1084314, 120.5331694], [23.9909192, 120.5606297], [24.1183673, 120.4959577], [24.1556374, 120.5127366], [24.1072385, 120.6915868], [23.8043508, 120.8553711], [24.2412866, 120.5430762], [24.1768011, 120.6189424], [24.1580649, 120.7131079], [24.1230857, 120.6063451], [24.0034235, 120.4992019], [21.9992556, 120.7440258], [23.9597156, 120.5810948], [24.0467747, 120.4395482], [24.1117933, 120.5315929], [24.167014, 120.6968184], [23.6925368, 120.4388746], [24.0864066, 120.5057007], [24.228695, 120.5256005], [24.1183534, 120.6059274], [24.1343779, 120.7007778], [24.0151957, 120.5484329], [24.0889962, 120.5335478], [24.1620667, 120.4859863], [23.9202057, 120.6728142], [23.9825617, 120.3936948], [23.9384635, 120.5650646], [24.1232778, 120.4621553], [24.1673941, 120.5306643], [24.1112666, 120.540181], [24.0030484, 120.5526367], [24.048175, 120.5437763], [24.0295382, 120.4917508], [24.0678542, 120.5005605], [24.0303237, 120.4898328], [23.9369882, 120.5576346], [23.9512687, 120.5736215], [24.1763039, 120.4884189], [24.1813706, 120.621147], [23.8803332, 120.5088891], [23.8954068, 120.5846675], [24.0815448, 120.5787339], [24.0815448, 120.5787339], [24.2577298, 120.7150362], [24.4157074, 120.6631289], [23.916383, 120.4716406], [24.0661236, 120.5418967], [24.1140271, 120.4561282], [24.0609524, 120.4295892], [24.0676627, 120.4458772], [24.0523971, 120.5827583], [23.9263959, 120.5773177], [23.8418241, 120.5640718], [24.0907764, 120.4857847], [23.8486041, 120.384557], [24.107046, 120.5326088], [23.957933, 120.575385], [24.117041, 120.4911354], [24.1309502, 120.7189955], [23.948807, 120.5592899], [23.9215658, 120.5696416], [24.06436, 120.5396], [24.1428994, 120.474887], [24.0565448, 120.5312307], [24.0181019, 120.4850426], [23.8017191, 120.6446104], [23.9378162, 120.5126324], [24.0877777, 120.5495004], [24.2797555, 120.5756216], [24.0968393, 120.516445], [23.9328251, 120.3709716], [24.0275479, 120.5502499], [23.9985695, 120.4665892], [24.0288453, 120.5624474], [23.8545263, 120.3133669], [24.643862, 120.81613], [25.0209099, 121.429513], [24.0586932, 120.519891], [24.0893946, 120.5367357], [24.1471078, 120.7038584], [24.0830321, 120.5917214], [24.2229772, 120.6571208], [23.9065795, 120.6772866], [24.2280134, 120.673594], [23.8494673, 120.4938957], [24.111346, 120.6390393], [24.1145261, 120.6036754], [23.9667681, 120.5833891], [23.969329, 120.5766073], [24.2658791, 120.5726729], [24.0662554, 120.5422064], [24.0348603, 120.5106372], [23.9358248, 120.4849607], [23.8333695, 120.5334272], [22.4890064, 120.4615602], [23.9750674, 120.7058169], [23.9341148, 120.4535657], [24.1136539, 120.5361756], [24.1023985, 120.511231], [24.0834408, 120.5535287], [24.0680835, 120.538675], [24.0584199, 120.5347334], [24.2465052, 120.8328893], [23.9546593, 120.471081], [24.0599687, 120.4392589], [23.9542258, 120.4699139], [24.0744697, 120.4502586], [23.964664, 120.5783576], [24.2077537, 120.8161948], [24.085424, 120.557247], [24.0842298, 120.5597824], [24.0604473, 120.5427839], [23.876041, 120.5344898], [24.0304692, 120.4905273], [23.9928423, 120.5255974], [23.9892311, 120.5568934], [23.9792818, 120.4284999], [24.0826277, 120.5204377], [24.2721549, 120.5755678], [23.9564191, 120.5795537], [23.9624143, 120.5569378], [24.0871249, 120.4843137], [23.903219, 120.394011], [24.0320793, 120.534557], [24.1445337, 120.4881955], [24.0889029, 120.5402102], [23.8275595, 120.796121], [24.0154763, 120.5635429], [23.9080777, 120.5394729], [24.0594986, 120.4305898], [23.941164, 120.5790779], [24.0607545, 120.5121044], [24.2258126, 120.5394077], [24.0345266, 120.5017958], [25.0653386, 121.5008523], [24.0809369, 120.6022957], [24.2647086, 120.7352948], [24.0749079, 120.54323], [24.1516006, 120.7202876], [23.9721623, 120.5659517], [24.0539299, 120.4317868], [23.9778786, 120.6998613], [24.1590764, 120.4825444], [24.113795, 120.5051843], [24.0487738, 120.450788], [24.096618, 120.5523748], [24.1049359, 120.4981633], [24.0610395, 120.5320405], [24.1207853, 120.5220423], [23.9552977, 120.579637], [24.0572522, 120.4639637], [24.1093274, 120.4973991], [24.0932937, 120.5492164], [24.0302431, 120.5573832], [24.1497284, 120.6093777], [23.8389382, 120.5209197], [24.1471638, 120.5514227], [24.9667189, 121.29892], [23.9100115, 120.675696], [24.1926476, 120.6112829], [24.1075744, 120.6919281], [23.9913364, 120.5447433], [24.0890672, 120.501984], [24.0842069, 120.580679], [23.8537184, 120.3191322], [23.8620468, 120.6044153], [23.9316984, 120.5249882], [24.2381455, 120.6716764], [23.9910916, 120.475879], [24.0563097, 120.4755279], [24.0564063, 120.4641518], [23.9932228, 120.5648089], [24.0945265, 120.5555493], [24.1102464, 120.6600073], [24.1079877, 120.5030178], [24.0113895, 120.5614125], [24.1138145, 120.6273757], [24.0517963, 120.5161352], [23.9063181, 120.5023869], [23.943131, 120.3294257], [23.961438, 120.4488359], [24.069914, 120.533946], [24.0709302, 120.5024136], [24.1450387, 120.7264187], [23.9644392, 120.4725445], [24.069511, 120.5488223]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 18,
+  "blur": 15,
+}
+            );
+        
+    
+            heat_map_b2076c8674bb93c4495d26dd40513d72.addTo(map_8a535c2244ecc74a2e4db144e77233d7);
+        
+</script>
+</html>
